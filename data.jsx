@@ -77,7 +77,7 @@ const PORTFOLIO_DATA = {
       hero: true,
       heroThumb: 'projects/assets/covers/cb-dark.jpg',
       // index cover: the render on black; the hold under the pointer lights in its printed colour and sends out haptic waves
-      cover: { kind: 'holds', src: 'projects/assets/covers/cb-dark.jpg', holds: 'projects/assets/covers/cb-holds.json', dark: true },
+      cover: { kind: 'holds', src: 'projects/assets/covers/cb-dark.jpg', holds: 'projects/assets/covers/cb-holds.json', dark: true, photo: 'projects/assets/climbit/cb22-hands-wide.jpg', photoShift: 'translateY(4%) scale(1.09)' },
       award: true,
       venue: 'MIT HARD MODE Hackathon, WINNER',
       short: 'a handheld dodecahedron that turns grip training into a climb, with an AI writing the events of the route from how you grip',
@@ -207,8 +207,8 @@ const PORTFOLIO_DATA = {
       short: 'a handshake read by sensing gloves and left behind as a ceramic brick',
       hero: true,
       heroThumb: 'projects/assets/oscillations/os00-hero169.jpg',
-      // index cover: the gloves dimmed, the brick's toolpath drawing, and lines from four sensors to the layer heights they set; on hover the printed brick
-      cover: { kind: 'fade', a: 'projects/assets/covers/os-a.jpg', b: 'projects/assets/covers/os-b.jpg', dark: true },
+      // index cover: the printed brick; on hover the gloves dimmed, the brick's toolpath drawing, and lines from four sensors to the layer heights they set (swapped 2026-12-05)
+      cover: { kind: 'fade', a: 'projects/assets/covers/os-b.jpg', b: 'projects/assets/covers/os-a.jpg', dark: true },
       thumb: 'projects/assets/oscillations/os00-cover.jpg',
       title: 'Oscillations of Connection',
       subtitle: 'One handshake, read by a pair of sensing gloves, prints one ceramic brick.',
@@ -299,9 +299,9 @@ const PORTFOLIO_DATA = {
       id: 'yousan',
       proto: true,
       hero: true,
-      heroThumb: 'projects/assets/covers/ys-a.jpg',
-      // index cover: exploded handle beside the section; on hover the handle closes and the canopy shows the trace
-      cover: { kind: 'assemble', a: 'projects/assets/covers/ys-a.jpg', b: 'projects/assets/covers/ys-b.jpg' },
+      heroThumb: 'projects/assets/covers/ys-b.jpg',
+      // index cover: the closed handle with the trace on the canopy; on hover the handle comes apart beside the section (swapped 2026-12-05)
+      cover: { kind: 'assemble', a: 'projects/assets/covers/ys-b.jpg', b: 'projects/assets/covers/ys-a.jpg' },
       venue: 'Course project',
       short: 'a teleabsence umbrella that keeps the warmth of the person who shared it',
       title: 'Aiaigasa',

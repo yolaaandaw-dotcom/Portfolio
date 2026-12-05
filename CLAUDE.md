@@ -14,6 +14,7 @@ Treat the existing pages (`index.html` spec-sheet ledger, `projects/tpu.html`, `
 ## Structure
 - Hairline rules and grid alignment do the separating. Avoid card treatments: no filled boxes with borders and padding, no rounded corners, no shadows, no pills or badges.
 - Images sit in plates with a 1px hairline border and small padding, nothing else.
+- Covers on the index have no border or frame at all (2026-12-05). The plates above are for project pages only.
 - Section headings are a single muted uppercase label (`Method`), not a heading stack.
 
 ## Copy

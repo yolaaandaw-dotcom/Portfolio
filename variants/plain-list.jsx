@@ -61,7 +61,7 @@ function usePlInView(ref) {
 const PL_LAYER = { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' };
 function plPlate(c, on) {
   return { position: 'relative', display: 'block', width: '100%', aspectRatio: PL_COVER_BIG, overflow: 'hidden',
-    border: `1px solid ${PL_RULE}`, background: c.dark ? '#000' : '#fff',
+    background: c.dark ? '#000' : '#fff',
     opacity: on ? 1 : 0.88, transition: PL_REDUCED ? 'none' : 'opacity .2s ease' };
 }
 function PlCover({ p, on }) {
@@ -104,7 +104,7 @@ function PlHolds({ c, on }) {
   const light = (id) => { if (id === curRef.current) return; curRef.current = id; setCur(id); if (id) setPulse((n) => n + 1); };
   // touch: the holds take turns while the cover is on screen
   React.useEffect(() => {
-    if (!H || !PL_TOUCH || PL_REDUCED || !seen) return;
+    if (!H || !PL_TOUCH || PL_REDUCED || !seen || c.photo) return;
     let i = 0; const t = setInterval(() => { i = i % H.holds.length + 1; light(i); }, 1400); return () => clearInterval(t);
   }, [H, seen]);
   const move = (e) => {
@@ -126,6 +126,8 @@ function PlHolds({ c, on }) {
           {['M20 12 A22 22 0 0 1 20 48', 'M30 6 A30 30 0 0 1 30 54', 'M40 0 A38 38 0 0 1 40 60'].map((d) => <path key={d} d={d} fill="none" stroke="#ff6a2a" strokeWidth="3.2" strokeLinecap="round" />)}
         </svg>
       )}
+      {/* c.photo: the built object lies over the render until the pointer comes in */}
+      {c.photo && <img src={c.photo} alt="" style={{ ...PL_LAYER, transform: c.photoShift || 'none', opacity: on ? 0 : 1, transition: PL_REDUCED ? 'none' : 'opacity .3s ease', pointerEvents: 'none' }} />}
     </span>
   );
 }
@@ -262,7 +264,6 @@ const PlainRow = React.memo(function PlainRow({ p, on, onEnter, onLeave, card, s
           {p.cover ? <PlCover p={p} on={on} /> : (
           <img src={p.hero && p.heroThumb ? p.heroThumb : p.thumb} alt="" style={{
             display: 'block', width: '100%', height: 'auto', aspectRatio: p.hero && p.heroThumb ? PL_COVER_BIG : PL_COVER, objectFit: 'cover',
-            border: `1px solid ${PL_RULE}`,
             opacity: on ? 1 : 0.88, transition: PL_REDUCED ? 'none' : 'opacity .2s ease',
           }} />)}
           {p.award && (
@@ -283,7 +284,7 @@ const PlainRow = React.memo(function PlainRow({ p, on, onEnter, onLeave, card, s
 });
 
 // The smaller work, as one dense ledger: a title, one line, a short note on the right. No images.
-const ALSO_ORDER = ['latent-goal', 'tape-collage', 'elp', 'biochar', 'sticker-station', 'rockite', 'critical-matter', 'icarus'];
+const ALSO_ORDER = ['critical-matter', 'elp', 'biochar', 'sticker-station', 'latent-goal', 'icarus', 'tape-collage', 'rockite'];
 // several small projects shown as one row: the titles link to their own pages, one line describes the set.
 // Empty now: the Critical Matter course work is one entry with one page (id 'critical-matter').
 const ALSO_GROUPS = [];
