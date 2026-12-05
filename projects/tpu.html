@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>tpu · Yao Wang</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>SenFabric · Yao Wang</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../favicon-64.png" sizes="64x64" type="image/png" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <meta name="description" content="Design research on computational fabrication, soft and active materials, and how people and machines make things together." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="tpu · Yao Wang" />
+  <meta property="og:title" content="SenFabric · Yao Wang" />
   <meta property="og:description" content="Design research on computational fabrication, soft and active materials, and how people and machines make things together." />
   <meta property="og:image" content="https://yolaaandaw-dotcom.github.io/Portfolio/og.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -17,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;1,400&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     html, body, #root { height: 100%; margin: 0; padding: 0; }
     body { font-family: Roboto, system-ui, sans-serif; font-weight: 300; background: #fff; -webkit-font-smoothing: antialiased; }
@@ -33,13 +34,13 @@
   <script>
     (function () {
       var v = Math.floor(Date.now() / 60000);
-      ["../data.jsx", "../variants/project-page.jsx"].forEach(function (f) { document.write('<script type="text/babel" src="' + f + '?v=' + v + '"><\/script>'); });
+      ["../data.jsx", "../variants/project-senfabric.jsx"].forEach(function (f) { document.write('<script type="text/babel" src="' + f + '?v=' + v + '"><\/script>'); });
     })();
   </script>
   <script type="text/babel">
     const p = window.PORTFOLIO_DATA.projects.find(p => p.id === 'tpu');
     ReactDOM.createRoot(document.getElementById('root')).render(
-      <ProjectPage project={p} allProjects={window.PORTFOLIO_DATA.projects} />
+      <SenFabricPage project={p} allProjects={window.PORTFOLIO_DATA.projects.filter(x => (window.PORTFOLIO_DATA.visible(x) && !x.locked) || x.id === p.id)} />
     );
   </script>
 </body>

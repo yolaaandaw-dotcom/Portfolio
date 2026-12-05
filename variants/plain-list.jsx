@@ -23,7 +23,7 @@ const PL_TWO_COL = true;
 const PL_WIDE = 1120;                 // page width when the two columns sit side by side
 const PL_STACK_BELOW = 860;           // narrower than this, the columns stack
 // the interactive column, in order; Tape Collage sits here with its picture, Sticker Station is a line in Also
-const INTERACTIVE_ORDER = ['climbit', 'yousan', 'handshake', 'tape-collage'];
+const INTERACTIVE_ORDER = ['climbit', 'yousan', 'handshake', 'tape-collage', 'signature-box'];
 // the fabrication column, in order; anything not named here follows in the order of data.jsx
 const FAB_ORDER = ['tpu', 'fluidic', 'chair', 'clay', 'rockite'];
 // covers are cut 1436 x 332 for the old 720px column; keep that shape at any column width so nothing is cropped off the sides

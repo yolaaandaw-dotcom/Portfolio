@@ -22,13 +22,23 @@ const PORTFOLIO_DATA = {
       // index cover: the glove playing, the four printed primitives beside it, a hairline from the glove to the stretch primitive it uses
       cover: { kind: 'tiles', dark: true, video: 'projects/assets/covers/sf-glove.mp4', poster: 'projects/assets/covers/sf-glove.jpg',
         tiles: ['slide', 'press', 'stretch', 'bend'].map((n) => 'projects/assets/covers/sf-' + n), lead: [1050, 560], leadTile: 2 },
-      lockedNote: 'Under review for CHI 2027. The write-up is available on request.',
-      locked: true,
       short: '3D printing on-fabric sensing mechanisms for smart textiles',
-      venue: 'CHI 2027, under review',
+      venue: 'arXiv 2026, in revision',
       thumb: 'projects/assets/senfabric/sf00-cover.jpg',
       title: 'SenFabric',
       year: '2026',
+      // Fields below are read only by the project page (variants/project-senfabric.jsx).
+      arxiv: '2611.29016',   // posted 2026-11-21
+      subtitle: '3D printing on-fabric sensing mechanisms for smart textiles.',
+      blurb: 'Conductive TPU printed in one pass onto existing fabric. The printed geometry does the sensing: motion brings electrodes into contact and changes the conductive path.',
+      tags: ['personal fabrication', 'textile sensing', 'soft interfaces'],
+      meta: [
+        ['role', 'First author'],
+        ['context', 'HCI Engineering Group (Stefanie Mueller), MIT CSAIL'],
+        ['output', 'Full paper, in revision for resubmission'],
+        ['tools', 'Bambu A1, conductive TPU, nylon–spandex mesh, ESP32, browser design tool'],
+        ['status', 'In revision'],
+      ],
     },
     {
       id: 'fluidic',
@@ -119,6 +129,17 @@ const PORTFOLIO_DATA = {
       title: 'Sticker Station',
       year: '2026',
       thumb: 'projects/assets/tape-collage/ss01-cover.jpg',
+    },
+    {
+      id: 'signature-box',
+      note: 'Browser toy, live, 2026',
+      proto: true,
+      href: 'https://yolaaandaw-dotcom.github.io/generative-automaton-box/make.html',
+      venue: 'Browser toy, live, 2026',
+      short: 'write a signature in the page and it becomes three cams and the printable parts of a hand-cranked box that writes it back with a pencil',
+      title: 'Generative Automaton Box',
+      year: '2026',
+      thumb: 'projects/assets/signature-box/sb00-thumb.jpg',
     },
     {
       id: 'clay',
